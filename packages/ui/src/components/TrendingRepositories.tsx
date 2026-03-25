@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { TrendingReposResponse } from "@repo/schemas";
+import { RepoCard } from "../shad/ui/repo-card";
+import { HoverBorderGradient } from "../shad/ui/hover-border-gradient";
+import { Plus } from "lucide-react";
+import Link from "next/link";
+
+export function TrendingRepositories() {
+  const [trendingRepos, setTrendingRepos] = useState<TrendingReposResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchTrendingRepos = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch("/api/organizations/trending?period=weekly&limit=8");
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch trending repositories");
+        }
+
+        const data: TrendingReposResponse = await response.json();
+        setTrendingRepos(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "An error occurred");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTrendingRepos();
+  }, []);
+
+  if (loading) {
+    return (
+      <section className="mb-12">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-white">Trending Repositories</h2>
+          <p className="text-gray-400 text-sm mt-2">Top starred repositories of the week</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="relative border border-border/40 rounded-xl p-6 bg-black/20 backdrop-blur-sm h-80 animate-pulse"
+            >
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 rounded-full bg-muted"></div>
+                <div className="flex-1">
+                  <div className="h-5 bg-muted rounded mb-2"></div>
+                  <div className="h-4 bg-muted/60 rounded mb-2 w-1/2"></div>
+                </div>
+              </div>
+              <div className="space-y-2 mb-4">
+                <div className="h-4 bg-muted/60 rounded"></div>
+                <div className="h-4 bg-muted/60 rounded w-3/4"></div>
+              </div>
+              <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center">
+                <div className="h-4 bg-muted rounded w-16"></div>
+                <div className="flex gap-2">
+                  <div className="h-6 bg-muted rounded w-16"></div>
+                  <div className="h-6 bg-muted rounded w-20"></div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="mb-12">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-white">Trending Repositories</h2>
+          <p className="text-gray-400 text-sm mt-2">Top starred repositories of the week</p>
+        </div>
+        <div className="bg-red-500/20 border border-red-500/50 rounded-xl p-6">
+          <p className="text-red-400">Error loading trending repositories: {error}</p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="mb-12">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-white">Trending Repositories</h2>
+        <p className="text-gray-400 text-sm mt-2">Top starred repositories of the week</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        {trendingRepos?.repositories.map((repo) => {
+          const ownerLogin = repo.full_name.split("/")[0] || "unknown";
+          return (
+            <RepoCard
+              key={repo.id}
+              name={repo.name}
+              full_name={repo.full_name}
+              description={repo.description}
+              html_url={repo.html_url}
+              stargazers_count={repo.stargazers_count}
+              language={repo.language}
+              topics={repo.topics || []}
+              updated_at={repo.updated_at}
+              owner={{
+                login: ownerLogin,
+                avatar_url: `https://github.com/${ownerLogin}.png`,
+              }}
+            />
+          );
+        })}
+      </div>
+
+      <div className="flex justify-center mt-8">
+        <Link href="/discover/trending">
+          <HoverBorderGradient containerClassName="h-auto" className="!bg-black/40 hover:!bg-black/60">
+            <span className="text-white flex items-center font-medium">
+              <Plus className="h-4 w-4 mr-2" />
+              Show More
+            </span>
+          </HoverBorderGradient>
+        </Link>
+      </div>
+    </section>
+  );
+}

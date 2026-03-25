@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 25% 92%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+
+    /* Global theme colors from ResponsiveLayout */
+    --app-background: 45 25% 92%;
+    --app-surface: 0 0% 100%;
+    --app-surface-hover: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 0 0% 0%; /* #000000 */
+    --foreground: 0 0% 98%; /* #FAFAFA */
+    --card: 195 14% 7%; /* Slightly lighter than background for cards */
+    --card-foreground: 0 0% 98%; /* #FAFAFA */
+    --popover: 194 15% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 196 14% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 196 14% 10%;
+    --muted-foreground: 0 0% 38%; /* #626461 */
+    --accent: 196 14% 10%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 196 14% 15%;
+    --input: 196 14% 15%;
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Global theme colors from ResponsiveLayout */
+    --app-background: 0 0% 0%; /* #000000 */
+    --app-surface: 195 14% 7%;
+    --app-surface-hover: 196 14% 10%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Design Guidelines Implementation */
+  .content-container {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .content-spacing {
+    @apply space-y-8 sm:space-y-12 lg:space-y-16;
+  }
+
+  .section-spacing {
+    @apply py-8 sm:py-12 lg:py-16;
+  }
+
+  .card-enhanced {
+    @apply rounded-xl border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:shadow-md;
+  }
+
+  .button-enhanced {
+    @apply rounded-xl transition-all duration-200;
+  }
+
+  .input-enhanced {
+    @apply rounded-xl border-input bg-background px-4 py-3;
+  }
+  .theme {
+    --animate-marquee: marquee var(--duration) infinite linear;
+    --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+    --animate-grid: grid 15s linear infinite;
+    --animate-shiny-text: shiny-text 8s infinite;
+    --animate-meteor: meteor 5s linear infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar styles with greenish theme */
+@layer utilities {
+  /* General scrollbar styles for all elements */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(1, 121, 110, 0.1);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(1, 121, 110, 0.6);
+    border-radius: 4px;
+    border: 1px solid rgba(1, 121, 110, 0.2);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(1, 121, 110, 0.8);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: rgba(1, 121, 110, 0.1);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(1, 121, 110, 0.6) rgba(1, 121, 110, 0.1);
+  }
+
+  /* GitHub calendar specific styles */
+  .github-calendar-wrapper::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .github-calendar-wrapper::-webkit-scrollbar-track {
+    background: rgba(1, 121, 110, 0.1);
+    border-radius: 3px;
+  }
+
+  .github-calendar-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(1, 121, 110, 0.6);
+    border-radius: 3px;
+  }
+
+  .github-calendar-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(1, 121, 110, 0.8);
+  }
+
+  /* Firefox scrollbar for github calendar */
+  .github-calendar-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(1, 121, 110, 0.6) rgba(1, 121, 110, 0.1);
+  }
+
+  /* Profile page and modal scrollbars */
+  .profile-scrollbar::-webkit-scrollbar,
+  .modal-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .profile-scrollbar::-webkit-scrollbar-track,
+  .modal-scrollbar::-webkit-scrollbar-track {
+    background: rgba(1, 121, 110, 0.1);
+    border-radius: 4px;
+  }
+
+  .profile-scrollbar::-webkit-scrollbar-thumb,
+  .modal-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(1, 121, 110, 0.6);
+    border-radius: 4px;
+    border: 1px solid rgba(1, 121, 110, 0.2);
+  }
+
+  .profile-scrollbar::-webkit-scrollbar-thumb:hover,
+  .modal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(1, 121, 110, 0.8);
+  }
+
+  /* Firefox scrollbar for profile and modal */
+  .profile-scrollbar,
+  .modal-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(1, 121, 110, 0.6) rgba(1, 121, 110, 0.1);
+  }
+}
+
+@theme inline {
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes grid {
+  0% {
+    transform: translateY(-50%);
+    }
+  100% {
+    transform: translateY(0);
+    }
+  }
+  @keyframes shiny-text {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+  30%, 60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+  @keyframes meteor {
+  0% {
+    transform: rotate(var(--angle)) translateX(0);
+    opacity: 1;
+    }
+  70% {
+    opacity: 1;
+    }
+  100% {
+    transform: rotate(var(--angle)) translateX(-500px);
+    opacity: 0;
+    }
+  }
+}

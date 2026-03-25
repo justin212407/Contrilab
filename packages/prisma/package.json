@@ -1,0 +1,23 @@
+{
+  "name": "@repo/prisma",
+  "version": "0.1.0",
+  "private": true,
+  "main": "generated/prisma/index.js",
+  "types": "generated/prisma/index.d.ts",
+  "scripts": {
+    "build": "prisma generate",
+    "generate": "prisma generate",
+    "postinstall": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "migrate:reset": "prisma migrate reset --force",
+    "migrate:status": "prisma migrate status",
+    "studio": "prisma studio",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.16.1"
+  }
+}

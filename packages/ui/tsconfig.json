@@ -1,0 +1,11 @@
+{
+  "extends": "@repo/typescript-config/react-library.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "./src",
+    "moduleResolution": "bundler",
+    "module": "ESNext"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "src/chat/**/*", "src/shad/ui/chat.tsx", "src/shad/ui/chat-message.tsx", "src/shad/ui/markdown-renderer.tsx", "src/shad/ui/message-input.tsx"]
+}

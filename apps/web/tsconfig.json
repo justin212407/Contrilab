@@ -1,0 +1,25 @@
+{
+  "extends": "@repo/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    "next.config.js",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "../../packages/ui/src/chat/**/*",
+    "../../packages/ui/src/shad/ui/chat.tsx",
+    "../../packages/ui/src/shad/ui/chat-message.tsx",
+    "../../packages/ui/src/shad/ui/markdown-renderer.tsx",
+    "../../packages/ui/src/shad/ui/message-input.tsx"
+  ]
+}
